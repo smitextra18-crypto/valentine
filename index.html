@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Radha 💕</title>
+
+<style>
+body{
+margin:0;
+font-family:Georgia,serif;
+background:linear-gradient(#fff0f6,#ffe6f0);
+overflow:auto;   /* FIXED */
+}
+
+/* BACKGROUND HEARTS */
+.bg-heart{
+position:fixed;
+z-index:-1;
+opacity:0.15;
+pointer-events:none;
+}
+
+/* MAIN CARD */
+.container{
+max-width:520px;
+margin:30px auto;
+padding:25px;
+background:white;
+border-radius:28px;
+box-shadow:0 20px 40px rgba(255,77,109,0.35);
+text-align:center;
+}
+
+/* IMAGE */
+.hero-img{
+width:100%;
+border-radius:20px;
+box-shadow:0 0 35px rgba(255,0,120,0.5);
+animation:fadeSlide 1.6s ease;
+margin-bottom:20px;
+}
+
+@keyframes fadeSlide{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{color:#c9184a;}
+p{font-size:20px;color:#6a040f;min-height:100px;}
+
+button{
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin:10px;
+}
+
+#noBtn{
+background:#aaa;
+position:absolute;
+}
+
+/* FIREWORKS */
+.firework{
+position:fixed;
+font-size:28px;
+animation:boom 1.2s ease-out forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(0);}
+70%{transform:scale(2);}
+100%{opacity:0;}
+}
+
+.final-note{
+display:none;
+margin-top:20px;
+padding:20px;
+background:#fff;
+border-radius:20px;
+}
+
+.forever{
+display:none;
+position:fixed;
+inset:0;
+background:linear-gradient(#fff0f6,#ffe6f0);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img class="hero-img"
+src="https://i.imgur.com/lKGAQIx.jpeg">
+
+<h1 id="title"></h1>
+<p id="message"></p>
+
+<button id="nextBtn" onclick="nextMessage()">Next 💌</button>
+
+<div id="choices" style="display:none;">
+<button onclick="yesClicked()">Yes 💖</button>
+<button id="noBtn" onmouseover="moveNo()">No 🙃</button>
+</div>
+
+<div class="final-note" id="finalNote">
+<p>
+I promise to care for you, support you, and always try to make you smile —
+even on days when it’s hard. I’m really glad it’s you 💕
+</p>
+<button onclick="showForever()">Forever 💍</button>
+</div>
+
+</div>
+
+<div class="forever" id="foreverScreen">
+<h2>Forever & Always 💍</h2>
+<p>This is my heart choosing you ❤️</p>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+<source src="https://drive.google.com/uc?export=download&id=1rQN3qbk60ligq3CsZP_7nYVAl-xJNaXX">
+</audio>
+
+<script>
+/* HEART BACKGROUND */
+const hearts=["💖","💕","💗","💘","❤️","💝"];
+for(let i=0;i<45;i++){
+let h=document.createElement("div");
+h.className="bg-heart";
+h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+h.style.left=Math.random()*100+"vw";
+h.style.top=Math.random()*100+"vh";
+h.style.fontSize=(14+Math.random()*28)+"px";
+document.body.appendChild(h);
+}
+
+/* MAIN LOGIC */
+const name="Radha 💕";
+const messages=[
+"Hey Beautiful Princess 👸",
+"Tum se hi din hota hai, surmayi shaam aati hai",
+"Somehow, you became the reason my days feel lighter and happier.",
+"So I wanted to ask you something from my heart…",
+"Will you be my Valentine? 💘"
+];
+
+let index=0;
+const msg=document.getElementById("message");
+const music=document.getElementById("bgMusic");
+music.volume=0.35;
+
+document.getElementById("title").innerText=name;
+msg.innerText=messages[0];
+
+function nextMessage(){
+if(music.paused) music.play().catch(()=>{});
+index++;
+if(index<messages.length){
+msg.innerText=messages[index];
+}
+if(index===messages.length-1){
+document.getElementById("nextBtn").style.display="none";
+document.getElementById("choices").style.display="block";
+}
+}
+
+function moveNo(){
+const btn=document.getElementById("noBtn");
+btn.style.left=Math.random()*200+"px";
+btn.style.top=Math.random()*200+"px";
+}
+
+function yesClicked(){
+fireworks();
+setTimeout(()=>document.getElementById("finalNote").style.display="block",2000);
+}
+
+function fireworks(){
+const icons=["🎆","✨","🎇","💥"];
+for(let i=0;i<60;i++){
+const f=document.createElement("div");
+f.className="firework";
+f.innerText=icons[Math.floor(Math.random()*icons.length)];
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1200);
+}
+}
+
+function showForever(){
+document.getElementById("foreverScreen").style.display="flex";
+}
+</script>
+
+</body>
+</html>
